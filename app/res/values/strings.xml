@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Serendipity</string>
+    <string name="all_photos">全部</string>
+    <string name="albums">相册</string>
+    <string name="permission_title">需要照片访问权限</string>
+    <string name="permission_body">Serendipity 只读取你设备上的图片，不会上传任何内容。</string>
+    <string name="grant">授予权限</string>
+    <string name="empty">没有找到图片</string>
+    <string name="loading">正在建立索引…</string>
+    <string name="share">分享</string>
+    <string name="wallpaper">设为壁纸</string>
+</resources>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻图 v0.2 · 界面预览</title>
+<style>
+  :root{
+    --bg:#0B0B0D; --surface:#16161A; --surface2:#1F1F25;
+    --text:#F2F2F5; --sub:#9A9AA5; --accent:#4C9AFF; --danger:#FF5A5F;
+  }
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  body{
+    margin:0;padding:40px 24px 60px;background:#07070A;color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  h1{font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:.01em}
+  .lead{color:var(--sub);font-size:13px;margin:0 0 34px}
+  .row{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+  .item{width:300px}
+  .caption{margin-top:14px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.6}
+  .caption b{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+
+  .phone{
+    width:300px;height:620px;border-radius:34px;background:var(--bg);
+    border:1px solid #26262C;overflow:hidden;position:relative;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .status{height:26px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;font-size:10.5px;color:#B9B9C4}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:64px;height:6px;border-radius:3px;background:#1A1A20}
+
+  /* ---------- 相册页 ---------- */
+  .hd{padding:12px 18px 8px}
+  .hd h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .hd p{margin:3px 0 0;font-size:11.5px;color:var(--sub)}
+  .albumgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:6px 14px 20px}
+  .album{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden}
+  .album .scrim{position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.36) 46%,transparent 72%)}
+  .album .meta{position:absolute;left:12px;right:12px;bottom:9px}
+  .album .meta b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .album .meta span{font-size:11px;color:rgba(255,255,255,.72)}
+  .album.first{outline:1.5px solid rgba(76,154,255,.55);outline-offset:-1.5px}
+
+  /* ---------- 网格页 ---------- */
+  .bar{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 6px}
+  .ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;color:#fff;font-size:16px}
+  .titles b{display:block;font-size:17px;font-weight:700}
+  .titles span{font-size:11px;color:var(--sub)}
+  .pillbtn{margin-left:auto;font-size:12.5px;color:var(--accent);font-weight:600;
+    padding:7px 13px;border-radius:15px;background:rgba(76,154,255,.1)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5px;padding:3.5px 4px}
+  .cell{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;transition:.15s}
+  .cell.sel{transform:scale(.92);border-radius:9px}
+  .cell.sel .dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  .badge{position:absolute;top:5px;right:5px;width:21px;height:21px;border-radius:50%;
+    background:var(--accent);display:flex;align-items:center;justify-content:center}
+  .badge i{display:block;width:9px;height:5px;border-left:2px solid #09121F;
+    border-bottom:2px solid #09121F;transform:rotate(-45deg) translateY(-1px)}
+  .selpill{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center}
+  .selpill span{background:rgba(26,26,31,.9);font-size:11px;font-weight:600;
+    padding:5px 12px;border-radius:100px;color:#EDEDF0}
+  .actionbar{position:absolute;left:14px;right:14px;bottom:16px;height:46px;
+    border-radius:22px;background:rgba(31,31,37,.97);display:flex;align-items:center;
+    box-shadow:0 10px 26px rgba(0,0,0,.6)}
+  .actionbar div{flex:1;text-align:center;font-size:13px;font-weight:600;padding:13px 0}
+  .actionbar .del{color:var(--danger)}
+
+  /* ---------- 大图 ---------- */
+  .viewer{position:relative;height:100%;background:#000}
+  .photo{position:absolute;inset:0}
+  .vtop{position:absolute;top:0;left:0;right:0;padding:34px 8px 20px;
+    background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.22),transparent);
+    display:flex;align-items:center}
+  .counter{margin:0 auto;background:rgba(0,0,0,.42);font-size:11px;font-weight:600;
+    padding:4px 11px;border-radius:100px}
+  .vbot{position:absolute;bottom:0;left:0;right:0;padding:26px 16px 22px;
+    background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.25),transparent);
+    display:flex;align-items:center;gap:8px}
+  .vinfo{flex:1;font-size:10.5px;line-height:1.65;color:#D8D8E0}
+  .vpill{font-size:12px;font-weight:600;padding:8px 15px;border-radius:16px;
+    background:rgba(255,255,255,.16)}
+
+  /* ---------- 编辑 ---------- */
+  .crop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px 8px}
+  .cropper{position:relative;width:100%;height:430px}
+  .cropper .frame{position:absolute;inset:38px 14px;border:1.2px solid rgba(255,255,255,.95)}
+  .cropper .outside{position:absolute;inset:0;background:rgba(0,0,0,.58)}
+  .cropper .win{position:absolute;left:14px;right:14px;top:38px;bottom:38px;overflow:hidden}
+  .gline{position:absolute;background:rgba(255,255,255,.22)}
+  .h{width:100%;height:1px}.v{height:100%;width:1px}
+  .cnr{position:absolute;width:20px;height:20px;border:3px solid #fff}
+  .cnr.tl{top:31px;left:8px;border-right:0;border-bottom:0}
+  .cnr.tr{top:31px;right:8px;border-left:0;border-bottom:0}
+  .cnr.bl{bottom:31px;left:8px;border-right:0;border-top:0}
+  .cnr.br{bottom:31px;right:8px;border-left:0;border-top:0}
+  .etools{position:absolute;left:10px;right:10px;bottom:22px;display:flex;gap:8px}
+  .etools div{flex:1;text-align:center;font-size:11.5px;padding:11px 0;border-radius:14px;
+    background:rgba(255,255,255,.08);color:#EDEDF0}
+  .etop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;
+    justify-content:space-between;padding:30px 16px 10px;font-size:13px}
+  .etop .c{color:var(--sub);font-weight:600}
+  .etop .t{font-weight:700}
+  .etop .s{color:var(--accent);font-weight:600}
+
+  /* 用渐变模拟照片 */
+  .p1{background:linear-gradient(150deg,#2B5876,#4E4376 55%,#C06C84)}
+  .p2{background:linear-gradient(140deg,#134E5E,#71B280)}
+  .p3{background:linear-gradient(160deg,#F2994A,#F2C94C 60%,#E86F5A)}
+  .p4{background:linear-gradient(140deg,#1F4037,#99F2C8)}
+  .p5{background:linear-gradient(150deg,#42275A,#734B6D)}
+  .p6{background:linear-gradient(140deg,#0F2027,#2C5364 70%,#4CA1AF)}
+  .p7{background:linear-gradient(160deg,#6A3093,#A044FF)}
+  .p8{background:linear-gradient(140deg,#232526,#7B6B5B)}
+  .p9{background:linear-gradient(150deg,#0B486B,#F56217)}
+  .p10{background:linear-gradient(140deg,#355C7D,#C06C84)}
+  .p11{background:linear-gradient(150deg,#3A1C71,#D76D77 60%,#FFAF7B)}
+  .p12{background:linear-gradient(140deg,#1D4350,#A43931)}
+  .p13{background:linear-gradient(150deg,#2C3E50,#4CA1AF)}
+  .p14{background:linear-gradient(160deg,#8E2DE2,#4A00E0)}
+  .p15{background:linear-gradient(140deg,#232526,#414345)}
+  .p16{background:linear-gradient(150deg,#5F2C82,#49A09D)}
+  .p17{background:linear-gradient(160deg,#780206,#061161)}
+  .p18{background:linear-gradient(140deg,#00467F,#A5CC82)}
+</style>
+</head>
+<body>
+  <h1>轻图 v0.2 · 界面预览</h1>
+  <p class="lead">下面四屏按代码里的真实配色与尺寸绘制（#0B0B0D 底、#4C9AFF 强调色、卡片 18dp 圆角、网格 6dp 圆角 / 4dp 间距）。缩略图位置用渐变色块代替真图。</p>
+
+  <div class="row">
+
+    <!-- 1. 相册页 -->
+    <div class="item">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>5G ▮</span></div>
+        <div class="hd">
+          <h2>相册</h2>
+          <p>1 248 张图片 · 36 个相册</p>
+        </div>
+        <div class="albumgrid">
+          <div class="album first p6">
+            <div class="scrim"></div>
+            <div class="meta"><b>全部照片</b><span>1 248 张</span></div>
+          </div>
+          <div class="album p1">
+            <div class="scrim"></div>
+            <div class="meta"><b>相机</b><span>612 张</span></div>
+          </div>
+          <div class="album p3">
+            <div class="scrim"></div>
+            <div class="meta"><b>Screenshots</b><span>204 张</span></div>
+          </div>
+          <div class="album p2">
+            <div class="scrim"></div>
+            <div class="meta"><b>WeChat</b><span>138 张</span></div>
+          </div>
+          <div class="album p7">
+            <div class="scrim"></div>
+            <div class="meta"><b>Instagram</b><span>96 张</span></div>
+          </div>
+          <div class="album p9">
+            <div class="scrim"></div>
+            <div class="meta"><b>东京 2024</b><span>72 张</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><b>① 相册列表</b>封面按最新照片排序，「全部照片」置顶</div>
+    </div>
+
+    <!-- 2. 网格 + 多选 -->
+    <div class="item">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>5G ▮</span></div>
+        <div class="bar">
+          <div class="ico">‹</div>
+          <div class="titles"><b>已选择 3 项</b></div>
+          <div class="pillbtn">全选</div>
+        </div>
+        <div class="grid">
+          <div class="cell p1"></div>
+          <div class="cell p2"></div>
+          <div class="cell p3"></div>
+          <div class="cell p4"></div>
+          <div class="cell p5"></div>
+          <div class="cell p6"></div>
+
+          <div class="cell p7 sel">
+            <div class="dim"></div>
+            <div class="badge"><i></i></div>
+          </div>
+          <div class="cell p8 sel">
+            <div class="dim"></div>
+            <div class="badge"><i></i></div>
+          </div>
+          <div class="cell p9"></div>
+
+          <div class="cell p10"></div>
+          <div class="cell p11"></div>
+          <div class="cell p12"></div>
+
+          <div class="cell p13"></div>
+          <div class="cell p14 sel">
+            <div class="dim"></div>
+            <div class="badge"><i></i></div>
+          </div>
+          <div class="cell p15"></div>
+
+          <div class="cell p16"></div>
+          <div class="cell p17"></div>
+          <div class="cell p18"></div>
+
+          <div class="cell p3"></div>
+          <div class="cell p6"></div>
+          <div class="cell p11"></div>
+
+          <div class="cell p1"></div>
+          <div class="cell p13"></div>
+          <div class="cell p8"></div>
+        </div>
+        <div class="selpill"><span>2024年5月</span></div>
+        <div class="actionbar">
+          <div>分享</div>
+          <div>移动</div>
+          <div class="del">删除</div>
+        </div>
+      </div>
+      <div class="caption"><b>② 缩略图网格 + 多选</b>长按进入多选，滚动时底部浮出「2024年5月」月份药丸</div>
+    </div>
+
+    <!-- 3. 大图 -->
+    <div class="item">
+      <div class="phone">
+        <div class="viewer">
+          <div class="photo p11"></div>
+          <div class="vtop">
+            <div class="ico">‹</div>
+            <div class="counter">37 / 1 248</div>
+            <div class="ico">⇪</div>
+          </div>
+          <div class="vbot">
+            <div class="vinfo">
+              IMG_20240518_143219.jpg<br>
+              2024年5月18日 14:32<br>
+              4080×3060 &nbsp;·&nbsp; 4.2 MB &nbsp;·&nbsp; JPEG
+            </div>
+            <div class="vpill">编辑</div>
+            <div class="vpill">壁纸</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><b>③ 全屏大图</b>左右滑动翻页，双击缩放，轻点隐藏界面；GIF 会自动动</div>
+    </div>
+
+    <!-- 4. 编辑 -->
+    <div class="item">
+      <div class="phone">
+        <div class="crop">
+          <div class="photo p3" style="inset:0;position:absolute;opacity:1"></div>
+          <div class="cropper">
+            <div class="outside"></div>
+            <div class="win"><div class="photo p3" style="position:absolute;inset:-40px -10px"></div></div>
+            <div class="frame"></div>
+            <div class="gline h" style="top:33%;left:14px;right:14px"></div>
+            <div class="gline h" style="top:66%;left:14px;right:14px"></div>
+            <div class="gline v" style="left:33%;top:38px;bottom:38px"></div>
+            <div class="gline v" style="left:66%;top:38px;bottom:38px"></div>
+            <div class="cnr tl"></div><div class="cnr tr"></div>
+            <div class="cnr bl"></div><div class="cnr br"></div>
+          </div>
+          <div class="etop" style="position:absolute;top:0;left:0;right:0">
+            <span class="c">取消</span><span class="t">编辑</span><span class="s">完成</span>
+          </div>
+          <div class="etools">
+            <div>旋转</div>
+            <div>比例 · 1:1</div>
+            <div>宽度 · 1440</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><b>④ 裁剪 / 改分辨率</b>四角拖动、三分线辅助；结果另存为新图，原图不动</div>
+    </div>
+
+  </div>
+</body>
+</html>
